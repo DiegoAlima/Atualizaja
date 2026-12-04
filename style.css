@@ -458,7 +458,7 @@ html {
         padding-bottom: 10px;
         width: 100%;
         height: 100%;
-        background-image: url("img/fundo-mobile.png");
+        background-image: url("img/fundo2.png");
         background-repeat: no-repeat;
         background-size: cover;
         position: relative;
@@ -1431,7 +1431,7 @@ html {
         flex-direction: column;
         /* Empilha o texto e o vídeo */
         gap: 32px;
-    }
+    }o0
 }
 
 
@@ -2297,7 +2297,7 @@ html {
 .aj-whatsapp {
     position: fixed;
     bottom: 25px;
-    left: 25px;
+    right: 25px;
 
     width: 62px;
     height: 62px;
@@ -2350,7 +2350,7 @@ html {
 /* TOOLTIP */
 .aj-whatsapp-tooltip {
     position: absolute;
-    left: 75px;
+    right: 75px;
 
     background: #080132;
     color: #fff;
@@ -2394,11 +2394,11 @@ html {
 
 /* MOBILE */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
 
     .aj-whatsapp {
         width: 56px;
-        height: 56px;
+        right: 56px;
 
         right: 18px;
         bottom: 18px;
