@@ -230,9 +230,20 @@
                     <!-- Container do Vídeo -->
                     <div class="sobre-video">
                         <div class="video-responsivo">
-                            <iframe id="ytplayer" type="text/html"
-                                src="https://www.youtube.com/embed/M7lc1UVf-VE" frameborder="0" allowfullscreen>
-                            </iframe>
+                            <video id="meuVideo" autoplay muted loop playsinline>
+                                <source src="img/sobre-nos.mp4" type="video/mp4">
+                                Seu navegador não suporta vídeos.
+                            </video>
+                            <button id="somBtn" onclick="alternarSom()">
+                                🔇 Ativar som
+                            </button>
+                            <div class="video-controls">
+                                <span id="tempoAtual">0:00</span>
+
+                                <input type="range" id="barraVideo" min="0" max="100" value="0" step="0.1">
+
+                                <span id="duracao">0:00</span>
+                            </div>
                         </div>
 
                     </div>
@@ -901,6 +912,51 @@
     </main>
     <script>
 
+        //faz o som do video e aplica a barra de rolagem 
+
+        const video = document.getElementById("meuVideo");
+        const barra = document.getElementById("barraVideo");
+
+        const tempoAtual = document.getElementById("tempoAtual");
+        const duracao = document.getElementById("duracao");
+
+        function formatarTempo(segundos) {
+            const minutos = Math.floor(segundos / 60);
+            const segundosRestantes = Math.floor(segundos % 60);
+
+            return `${minutos}:${String(segundosRestantes).padStart(2, "0")}`;
+        }
+
+        video.addEventListener("loadedmetadata", function () {
+            duracao.textContent = formatarTempo(video.duration);
+        });
+
+        video.addEventListener("timeupdate", function () {
+            if (!isFinite(video.duration)) return;
+
+            barra.value = (video.currentTime / video.duration) * 100;
+
+            tempoAtual.textContent = formatarTempo(video.currentTime);
+        });
+
+        barra.addEventListener("input", function () {
+            if (!isFinite(video.duration)) return;
+
+            video.currentTime = (barra.value / 100) * video.duration;
+        });
+
+        // som do video 
+
+        function alternarSom() {
+            const video = document.getElementById("meuVideo");
+            const botao = document.getElementById("somBtn");
+
+            video.muted = !video.muted;
+
+            botao.innerHTML = video.muted
+                ? "🔇 Ativar som"
+                : "🔊 Desativar som";
+        }
 
         document.addEventListener("DOMContentLoaded", () => {
 
