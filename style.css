@@ -626,6 +626,7 @@ html {
     color: #b55aff;
     font-size: 10pt;
     font-weight: 500;
+    line-height: 1.1;
     text-align: center;
     font-family: "Poppins", sans-serif;
 
@@ -637,7 +638,7 @@ html {
     font-size: 3.0rem;
     font-weight: bolder;
     font-family: "Poppins", sans-serif;
-    line-height: 1;
+    line-height: 1.1;
     color: #fff;
 }
 
@@ -806,10 +807,10 @@ html {
     .titulo h1 {
         margin-top: 15px;
         width: 100%;
-        font-size: 2.5rem;
-        font-weight: bolder;
+        font-size: 2.1rem;
+        font-weight: 700;
         font-family: "Poppins", sans-serif;
-        line-height: 0.9;
+        line-height: 1.2;
         color: #fff;
 
     }
@@ -1224,19 +1225,14 @@ html {
 
 }
 
-.sobre-topo {
-    margin-bottom: 10px;
-}
-
-
 .sobre-topo .alinhamento {
-    padding-top: 10px;
-    padding-bottom: 20px;
     font-family: "Plus Jakarta Sans", sans-serif;
+    padding-bottom: 30px;
     font-weight: 500;
     font-size: 1.8rem;
     color: #424242;
 }
+
 
 /* Grade com texto de um lado e vídeo do outro */
 .sobre-grade {
@@ -1414,9 +1410,9 @@ html {
 
 .video-responsivo video {
     width: 100%;
-    height: 540px;
+    height: 420px;
     display: block;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .video-controls {
@@ -1518,25 +1514,15 @@ html {
 /* SLIDER */
 
 #ultra_slider {
-
     display: flex;
-
     gap: 20px;
-
     overflow-x: auto;
-
     overflow-y: hidden;
-
-    scroll-behavior: smooth;
-
+    /* scroll-behavior: smooth; -> removido para não travar o auto-scroll */
+    /* scroll-snap-type: x mandatory; -> removido para o card deslizar livremente */
     scrollbar-width: none;
-
     cursor: grab;
-
     user-select: none;
-
-    scroll-snap-type: x mandatory;
-
     padding: 20px 0;
 }
 

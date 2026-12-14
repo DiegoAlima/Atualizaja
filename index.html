@@ -83,7 +83,7 @@
                 <div class="titulo">
                     <span class="chamada"> <i class="bi bi-rocket-takeoff-fill"></i> SEU NEGÓCIO MERECE UMA PRESENÇA
                         DIGITAL PROFISSIONAL </span>
-                    <h1>Transformamos negócios em <br><span>experiências digitais</span></h1>
+                    <h1>Seu negócio merece um site que gera <span>resultados</span></h1>
 
                     <p>Sites modernos, rápidos e estratégicos para empresas que querem conquistar mais clientes e
                         transmitir profissionalismo na internet.</p>
@@ -193,8 +193,7 @@
                             atendimento próximo e compromisso com os resultados dos nossos clientes.
                         </p>
                         <div class="chamada-a">
-                            Criamos sites que traduzem o valor do seu negócio, fortalecem sua presença digital e
-                            facilitam o próximo passo de quem quer comprar, contratar ou falar com você.
+                            Conheça nosso prazo de entrega, segmentos atendidos e experiência de mercado!
                         </div>
 
                         <div class="autoridade">
@@ -394,12 +393,6 @@
                     <button id="ultra_next">
                         &#10095;
                     </button>
-
-                    <div class="dots">
-                        <span class="dot active"></span>
-                        <span class="dot"></span>
-                        <span class="dot"></span>
-                    </div>
                 </section>
             </div>
         </section>
@@ -1192,6 +1185,8 @@
 
         /*Formatação do carrocel de portifolios */
 
+        /* Formatação do carrossel de portfólios */
+
         document.addEventListener("DOMContentLoaded", function () {
 
             const ultraSlider = document.getElementById("ultra_slider");
@@ -1203,98 +1198,116 @@
                 return;
             }
 
+            /* CONTROLE DE ROLAGEM AUTOMÁTICA SUAVE */
+            const velocidade = 0.3; // Ajuste aqui: 0.3 (bem devagar), 0.5 (suave), 1 (mais rápido)
+            let isDragging = false;
+            let isTouching = false;
+            let isHovering = false;
+            let isButtonScrolling = false;
+            let scrollAcumulado = 0;
+            let buttonTimeout;
+
+            function autoScroll() {
+                if (!isDragging && !isTouching && !isHovering && !isButtonScrolling) {
+                    scrollAcumulado += velocidade;
+
+                    if (scrollAcumulado >= 1) {
+                        const pixels = Math.floor(scrollAcumulado);
+                        ultraSlider.scrollLeft += pixels;
+                        scrollAcumulado -= pixels;
+
+                        // Quando chegar ao final, volta suavemente para o começo
+                        if (ultraSlider.scrollLeft + ultraSlider.clientWidth >= ultraSlider.scrollWidth - 1) {
+                            ultraSlider.scrollLeft = 0;
+                        }
+                    }
+                }
+                requestAnimationFrame(autoScroll);
+            }
+
+            // Inicia o movimento automático
+            requestAnimationFrame(autoScroll);
+
+            // Pausa quando o mouse está em cima do carrossel (facilita clicar em "Ver site")
+            ultraSlider.addEventListener("mouseenter", function () {
+                isHovering = true;
+            });
+
+            ultraSlider.addEventListener("mouseleave", function () {
+                isHovering = false;
+                isDragging = false;
+                ultraSlider.style.cursor = "grab";
+            });
+
+            /* Função auxiliar para pausar o auto-scroll durante o clique nos botões */
+            function pausarParaBotao() {
+                isButtonScrolling = true;
+                clearTimeout(buttonTimeout);
+                buttonTimeout = setTimeout(() => {
+                    isButtonScrolling = false;
+                }, 600);
+            }
+
             /* BOTÃO ADIANTE */
-
             ultraNext.addEventListener("click", function () {
-
+                pausarParaBotao();
                 ultraSlider.scrollBy({
                     left: 350,
                     behavior: "smooth"
                 });
-
             });
 
             /* BOTÃO RETORNAR */
-
             ultraPrev.addEventListener("click", function () {
-
+                pausarParaBotao();
                 ultraSlider.scrollBy({
                     left: -350,
                     behavior: "smooth"
                 });
-
             });
 
-            /* ESCOLHA DESKTOP */
-
-            let isDragging = false;
-
+            /* ARRASTE DESKTOP */
             let startX;
             let scrollLeft;
 
             ultraSlider.addEventListener("mousedown", function (e) {
-
                 isDragging = true;
-
                 ultraSlider.style.cursor = "grabbing";
-
                 startX = e.pageX - ultraSlider.offsetLeft;
-
                 scrollLeft = ultraSlider.scrollLeft;
-
-            });
-
-            ultraSlider.addEventListener("mouseleave", function () {
-
-                isDragging = false;
-
-                ultraSlider.style.cursor = "grab";
-
             });
 
             ultraSlider.addEventListener("mouseup", function () {
-
                 isDragging = false;
-
                 ultraSlider.style.cursor = "grab";
-
             });
 
             ultraSlider.addEventListener("mousemove", function (e) {
-
                 if (!isDragging) return;
-
                 e.preventDefault();
-
                 const x = e.pageX - ultraSlider.offsetLeft;
-
                 const walk = (x - startX) * 2;
-
                 ultraSlider.scrollLeft = scrollLeft - walk;
-
             });
 
             /* TOUCH MOBILE */
-
             let touchStartX = 0;
             let touchScrollLeft = 0;
 
             ultraSlider.addEventListener("touchstart", function (e) {
-
+                isTouching = true;
                 touchStartX = e.touches[0].pageX;
-
                 touchScrollLeft = ultraSlider.scrollLeft;
-
             });
 
             ultraSlider.addEventListener("touchmove", function (e) {
-
                 const touchX = e.touches[0].pageX;
-
                 const walk = (touchX - touchStartX) * 2;
-
                 ultraSlider.scrollLeft = touchScrollLeft - walk;
+            });
 
+            ultraSlider.addEventListener("touchend", function () {
+                isTouching = false;
             });
 
         });

@@ -7,6 +7,15 @@ html {
     scroll-behavior: smooth;
 }
 
+
+main{
+    width: 100%;
+}
+
+.conteudo{
+    width: 80%;
+    margin: auto;
+}
 /*Animação fade in*/
 .reveal {
     opacity: 0;
@@ -395,25 +404,36 @@ html {
 
 }
 
+
 .linha {
-    margin-top: 20px;
+    margin-top: 30px;
     margin-bottom: 20px;
     font-family: "Poppins", sans-serif;
     color: #8b5cf6;
-    border: 1px solid #8b5cf6;
+    border: 0.1px solid #8b5cf6;
     border-radius: 10px;
     padding: 10px;
     letter-spacing: 1px;
     display: inline-block;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
+    align-items: left;
+    justify-content: left;
     /* Espaçamento entre o texto e as linhas */
-    font-size: 0.8rem;
+    font-size: 0.6rem;
     font-weight: 700;
     letter-spacing: 2px;
     /* Espaço entre as letras */
     text-transform: uppercase;
+
+}
+
+.alinhamento {
+    text-align: left;
+}
+
+.linha {
+    text-align: left;
+    display: block;
+    width: fit-content;
 }
 
 /* ================================
@@ -441,13 +461,14 @@ html {
 
 .aj-servicos *,
 .aj-servicos *::before,
-.aj-servicos *::after {
+.aj-Fs *::after {
     box-sizing: border-box;
 }
 
 .aj-container {
-    width: 70%;
+    width: 80%;
     margin: 0 auto;
+    padding: 30px 0px;
 
 }
 
@@ -460,9 +481,9 @@ html {
 /* Cabeçalho */
 
 .aj-cabecalho {
-    max-width: 680px;
+
     margin: 0 auto 42px;
-    text-align: center;
+
 }
 
 .aj-tag {
@@ -496,14 +517,13 @@ html {
 }
 
 .aj-cabecalho h2 span {
-    display: block;
     color: #7b2cff;
 }
 
 .aj-cabecalho p {
     font-family: "Poppins", sans-serif;
+    text-align: left;
     max-width: 560px;
-    margin: 0 auto;
     color: var(--aj-texto-secundario);
     font-size: 15px;
     line-height: 1.8;
@@ -821,7 +841,7 @@ html {
 
 /* Container que centraliza tudo no meio da página */
 .container {
-    width: 100%;
+    width: 80%;
     /* Largura máxima na tela */
     margin: 0 auto;
     /* Centraliza horizontalmente na tela */
@@ -835,40 +855,42 @@ html {
 
 /* Seção */
 .secao-sobre {
-    width: 70%;
+    width: 100%;
     margin: auto;
-    padding: 40px 0;
+    padding: 20px 0;
 
 }
 
-@media (max-width: 768px) {
-    .secao-sobre {
+@media (max-width: 900px) {
+    .container {
         width: 90%;
     }
 }
-
-.sobre-topo h2 {
+.sobre-topo{
+    margin-top: 50px;
+}
+.sobre-topo h1 {
     font-family: "Poppins", sans-serif;
-    font-size: 2.4rem;
-    line-height: 1.2;
+    font-size: 3rem;
+    line-height: 1.1;
     color: #424242;
-    font-weight: 700;
-    margin-bottom: 40px;
+    font-weight: bolder;
+    margin-bottom: 30px;
 }
 
-.sobre-topo h2 span {
-    color: #7e23c9;
+.sobre-topo h1 span {
+    color: #773ed8;
     font-weight: 800;
 }
 
 @media (max-width:900px) {
    
-.sobre-topo h2 {
+.sobre-topo h1 {
     font-family: "Poppins", sans-serif;
-    font-size: 2.4rem;
-    line-height: 1.2;
+    font-size: 2.8rem;
+    line-height: 1.1;
     color: #424242;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 40px;
 }
 
@@ -1044,31 +1066,60 @@ html {
     padding-top: 0;
     margin-top: 0;
 }
-
 .video-responsivo {
     position: relative;
-    width: 100%;
-    height: 0;
-    padding-bottom: 56.25%;
-    margin: 0;
+    width: 440px;
+    height: auto;
+    margin: auto;
     overflow: hidden;
     border-radius: 16px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    background: #F8FAFC;
+    color: black;
 }
 
-.video-responsivo iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
+.video-responsivo video {
     width: 100%;
-    height: 100%;
-    border: 0;
+    height: 420px;
+    display: block;
+    object-fit: contain;
 }
 
+.video-controls {
+    position: relative;
+    width: 50%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-top: 0;
+    color: black;
+    z-index: 5;
+}
+
+#barraVideo {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    accent-color: #9253ce;
+}
+
+#somBtn {
+    position: absolute;
+    right: 20px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: #9850d3;
+    cursor: pointer;
+    font-weight: lighter;
+    background-color: #F8FAFC;
+    border: none;
+
+}
 /* Responsividade para Celular e Tablet */
 
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
     .sobre-grade {
         flex-direction: column;
         /* Empilha o texto e o vídeo */
@@ -1086,9 +1137,9 @@ html {
 }
 
 .galeria {
-    width: 70%;
+    width: 80%;
     margin: 0 auto;
-    padding: 10px 0px;
+    padding: 40px 0px;
     box-sizing: border-box;
 
 }
@@ -1127,7 +1178,7 @@ html {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     background: #f4f4f4;
 }
 
@@ -1548,7 +1599,7 @@ html {
 .faq {
     margin-top: 20px;
     margin-bottom: 50px;
-    width: 78%;
+    width: 100%;
     background: #Ffff;
     font-family: "Poppins", sans-serif;
     margin: auto;
@@ -1556,34 +1607,35 @@ html {
 
 @media (max-width: 860px) {
     .faq {
-        width: 100%;
+        width: 90%;
     }
 
 }
 
 .faq-titulo-faq {
-    text-align: center;
+    width: 80%;
+    margin: auto;
     margin-bottom: 50px;
-    padding: 3px;
+
 }
 
 .faq-titulo-faq h1 {
     font-size: 1.5rem;
     font-weight: 600;
     color: #424242;
-    margin: 20px 0;
+    margin: 5px 0;
 }
 
 .faq-titulo-faq p {
     color: #666;
     max-width: 600px;
-    margin: auto;
-    text-align: center;
+    text-align: left;
 }
 
 .faq-container {
-    max-width: 90%;
+    max-width: 80%;
     margin: auto;
+    padding: 10px 0px;
 }
 
 .faq-item {
@@ -2359,6 +2411,7 @@ html {
 }
 
 .detalhe .conversao {
+    width: 80%;
     display: flex;
     align-items: stretch;
     gap: 24px;

@@ -88,15 +88,15 @@
             </section>
         </header>
 
-        <section class="secao-sobre" id="sobre">
+        <section class="secao-sobre " id="sobre">
             <div class="container">
 
                 <!-- Cabeçalho da Seção -->
                 <div class="sobre-topo text-center">
 
-                    <h2>Seu site pronto para vender<br>
-                        <span>Sua marca pronta <br>para crescer.</span>
-                    </h2>
+                    <h1>
+                        <span>Sua marca pronta para crescer</span>
+                    </h1>
                 </div>
 
                 <!-- Conteúdo: Texto ao lado do Vídeo -->
@@ -147,12 +147,22 @@
                     <!-- Container do Vídeo -->
                     <div class="sobre-video">
                         <div class="video-responsivo">
-                            <iframe src="https://www.youtube.com/embed/VHCJR6-_pmg?si=uFQlnCYmcbLO8ZCa"
-                                title="Vídeo sobre Atualiza Já" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                            </iframe>
+                            <video id="meuVideo" autoplay muted loop playsinline>
+                                <source src="img/sobre-nos.mp4" type="video/mp4">
+                                Seu navegador não suporta vídeos.
+                            </video>
+                            <button id="somBtn" onclick="alternarSom()">
+                                🔇 Ativar som
+                            </button>
+                            <div class="video-controls">
+                                <span id="tempoAtual">0:00</span>
+
+                                <input type="range" id="barraVideo" min="0" max="100" value="0" step="0.1">
+
+                                <span id="duracao">0:00</span>
+                            </div>
                         </div>
+
                     </div>
 
                 </div>
@@ -269,8 +279,7 @@
                     <span class="linha">NOSSAS SOLUÇÕES</span>
 
                     <h2>
-                        Soluções digitais para
-                        <span>o seu negócio crescer.</span>
+                        Soluções digitais para o <span>seu negócio crescer</span>
                     </h2>
 
                     <p>
@@ -419,6 +428,7 @@
         </section>
         <div class="faq">
             <div class="faq-titulo-faq">
+                <span class="linha">PERGUNTAS FREQUENTES</span>
                 <h1>Tire suas dúvidas</h1>
                 <p>Veja as respostas para as perguntas mais comuns sobre nossos serviços.</p>
             </div>
