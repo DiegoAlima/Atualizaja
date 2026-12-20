@@ -470,7 +470,7 @@ html {
         height: 100%;
         position: relative;
         /* Mantém o fluxo natural dentro do cabeçalho */
-        padding-top: 50px;
+        padding-top: 20px;
         /* Alinha com a margem esquerda da logo */
         text-align: left;
         z-index: 100;
@@ -768,7 +768,7 @@ html {
         height: 100%;
         display: flex;
         text-align: center;
-        margin-top: 20px;
+        margin-top: -10px;
         flex-direction: column;
     }
 
@@ -802,6 +802,7 @@ html {
         justify-content: center;
         text-align: center;
         margin: auto;
+        margin-top: -30px;
     }
 
     .titulo {
