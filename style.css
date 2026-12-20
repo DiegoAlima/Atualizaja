@@ -556,7 +556,7 @@ html {
         width: 265% !important;
         max-width: none !important;
         margin-left: -127% !important;
-        margin-top: -50px !important;
+        margin-top: -100px !important;
         /* Puxa a imagem para baixo até o corte da camisa encostar na borda branca */
         margin-bottom: -68% !important;
         padding: 0 !important;
@@ -727,9 +727,8 @@ html {
     font-family: "Poppins", sans-serif;
     color: white;
     font-size: 0.7em;
-    margin-bottom: 1px;
-
-
+    margin-bottom: 0px;
+    padding: 0px;
 }
 
 .texto p {
@@ -737,7 +736,7 @@ html {
     font-family: "Poppins", sans-serif;
     color: #bdbdbd;
     font-size: 0.6em;
-    line-height: 1.5;
+    line-height: 1.0;
 }
 
 
@@ -769,10 +768,29 @@ html {
         height: 100%;
         display: flex;
         text-align: center;
-        margin-top: 10px;
+        margin-top: 20px;
         flex-direction: column;
     }
 
+    .card {
+        margin-top: 50px;
+        display: flex;
+        text-align: left;
+        gap: 10px;
+    }
+
+
+    .vantagens .card .icon {
+        padding: 5px;
+        display: flex;
+        align-items: center;
+        border-radius: 5px;
+        font-size: 25px;
+        color: white;
+        background-color: #0A0138;
+        border: 1px solid #ccc;
+
+    }
 
     .info-baner {
         width: 100%;
@@ -806,17 +824,21 @@ html {
 
     .titulo h1 {
         margin-top: 15px;
+        text-wrap: balance;
         width: 100%;
-        font-size:2.3rem;
+        font-size: 2rem;
         font-weight: 800;
         font-family: "Poppins", sans-serif;
-        line-height: 1.06;
+        line-height: 1.09;
         color: #fff;
+
+
 
     }
 
     .titulo h1 span {
         color: #7a11f3;
+        font-size: 2.2rem;
     }
 
     .titulo p {
@@ -826,8 +848,17 @@ html {
         line-height: 1.5;
         font-size: 0.8em;
         color: #fff;
+        display: none;
     }
 
+    .texto p {
+
+        font-family: "Poppins", sans-serif;
+        color: #bdbdbd;
+        font-size: 0.6em;
+        line-height: 1.5;
+        display: block;
+    }
 
     /*Formatação dos botões do cabecalho*/
 
@@ -843,7 +874,7 @@ html {
 
     .venda .btn-1 {
         color: #fff;
-        padding: 15px;
+        padding: 10px;
         background-color: #5e00c9;
         border-radius: 10px;
         border: none;
@@ -854,7 +885,7 @@ html {
 
     .venda button {
         color: #fff;
-        padding: 15px;
+        padding: 10px;
         background-color: #0A0138;
         border-radius: 10px;
         border: 0.8px solid #fff;
@@ -1348,7 +1379,7 @@ html {
     margin-bottom: 12px;
     text-align: center;
     letter-spacing: 1px;
-    background-image: url("img/fundo2.png");
+    background: linear-gradient(135deg, #43028d, #975bdb);
     background-repeat: no-repeat;
     background-size: cover;
     border-radius: 100px;
@@ -1361,7 +1392,7 @@ html {
     /* Bordas */
     box-shadow:
         inset 0 0 0 2px #ffffff,
-        0 0 0 2px #0B022E;
+        0 0 0 2px #43028d;
 }
 
 
@@ -1452,11 +1483,13 @@ html {
         margin-top: -255px;
     }
 }
+
 @media (max-width: 900px) {
     .sobre-video {
         margin-top: 0px;
     }
 }
+
 .video-responsivo {
     position: relative;
     width: 100%;
@@ -1466,7 +1499,8 @@ html {
     border-radius: 16px;
     background: #F8FAFC;
     color: black;
-    border: 1px solid #070129;
+
+
 }
 
 .video-responsivo video {
@@ -2083,7 +2117,7 @@ html {
     height: 180px;
     margin: auto;
     gap: 10px;
-    margin: 0px 5px;
+    margin: 0px 10px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
     border-radius: 10px;
     background-color: #fff;
@@ -2101,7 +2135,7 @@ html {
     margin: auto;
     font-size: 30px;
     color: #fff;
-    background-image: url("img/fundo2.png");
+    background: linear-gradient(135deg, #43028d, #975bdb);
     background-repeat: no-repeat;
     background-size: cover;
     border-radius: 100%;
@@ -2110,7 +2144,7 @@ html {
     /* Bordas */
     box-shadow:
         inset 0 0 0 2px #ffffff,
-        0 0 0 2px #0B022E;
+        0 0 0 2px #43028d;
 
 
 }
