@@ -827,7 +827,7 @@ html {
         margin-top: 15px;
         text-wrap: balance;
         width: 100%;
-        font-size: 2rem;
+        font-size: 2.1rem;
         font-weight: 800;
         font-family: "Poppins", sans-serif;
         line-height: 1.09;
@@ -1312,6 +1312,7 @@ html {
 }
 
 .sobre-texto p {
+    width: 100%;
     color: #475569;
     font-size: 15px;
     line-height: 1.7;
@@ -1338,8 +1339,8 @@ html {
 /* Contentor principal dos indicadores */
 .stats-container {
     display: flex;
-    width: 100%;
-    align-items: left;
+    width:100%;
+    align-items: center;
 
 }
 
@@ -1355,7 +1356,7 @@ html {
 
 /* Divisores verticais entre as colunas */
 .stat-item:not(:last-child) {
-    border-right: 1.5px solid #ccc;
+
 }
 
 /* Traço verde no topo de cada secção */
@@ -1470,30 +1471,27 @@ html {
     align-items: flex-start;
     justify-content: flex-start;
     padding-top: 0;
+    margin-top: -80px;
 
 }
 
 @media (max-width: 1440px) {
     .sobre-video {
-        margin-top: -200px;
+        margin-top: -280px;
     }
 }
 
 @media (max-width: 1280px) {
     .sobre-video {
-        margin-top: -255px;
+        margin-top: -290px;
     }
 }
 
-@media (max-width: 900px) {
-    .sobre-video {
-        margin-top: 0px;
-    }
-}
+
 
 .video-responsivo {
     position: relative;
-    width: 100%;
+    width: 80%;
     height: auto;
     margin: auto;
     overflow: hidden;
@@ -1534,7 +1532,7 @@ html {
 #somBtn {
     position: absolute;
     right: 20px;
-    padding: 5px 16px;
+    padding: 10px 5px;
     border-radius: 10px;
     color: #9850d3;
     cursor: pointer;
@@ -1544,6 +1542,18 @@ html {
 
 }
 
+@media (max-width: 900px) {
+    .sobre-video {
+        margin-top: 0px;
+    }
+    .video-responsivo {
+        width: 100%;
+    }
+    #somBtn {
+        right: 0px;
+        padding: 10px 10px;
+    }
+}
 /* Responsividade para Celular e Tablet */
 
 
